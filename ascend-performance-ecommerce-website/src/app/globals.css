@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;
+  --color-panel: #151515;
+  --color-panel2: #222222;
+  --color-mist: #d5d5d5;
+  --color-muted: #858585;
+  --color-line: rgba(213, 213, 213, 0.14);
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #050505;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ffffff;
+  color: #050505;
+}
+
+/* --- Type system: extreme width for display, quiet grotesque for body --- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.92;
+}
+
+.display-light {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* --- Hairline rules do all the separating --- */
+.hairline {
+  border-color: rgba(213, 213, 213, 0.14);
+}
+
+/* --- Buttons: engraved plates, no rounded pills --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2.1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  border: 1px solid rgba(213, 213, 213, 0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  background: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+}
+
+.btn-solid {
+  background: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+}
+
+.btn-solid:hover {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(213, 213, 213, 0.5);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* --- Wipe underline for nav / text links --- */
+.wipe {
+  position: relative;
+}
+.wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wipe:hover::after,
+.wipe[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* --- Scroll reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Etched marquee band --- */
+@keyframes ascend-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ascend-marquee 44s linear infinite;
+}
+
+/* --- Form fields: engraved slots --- */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(213, 213, 213, 0.18);
+  color: #fff;
+  padding: 0.95rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease;
+}
+.field::placeholder {
+  color: #6d6d6d;
+}
+.field:focus {
+  border-color: rgba(213, 213, 213, 0.6);
+  outline: none;
+}
+
+/* --- Grain / vignette overlays for photography --- */
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.96) 0%,
+    rgba(5, 5, 5, 0.55) 34%,
+    rgba(5, 5, 5, 0) 72%
+  );
+}
+.scrim-left {
+  background: linear-gradient(
+    to right,
+    rgba(5, 5, 5, 0.94) 0%,
+    rgba(5, 5, 5, 0.62) 38%,
+    rgba(5, 5, 5, 0.05) 82%
+  );
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
